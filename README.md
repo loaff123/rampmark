@@ -1,5 +1,7 @@
 # Rampmark
 
+[Try Rampmark · 在线体验](https://loaff123.github.io/rampmark/)
+
 A white heading on the Sliver gradient scores **5.33625∶1** at the weakest of 101 evenly spaced checks. Between those checks it drops to **1.65033∶1**. Rampmark finds that interval, shows it under a 50× magnifier and computes the least opaque black or white backing that works for all your labels.
 
 The audit follows every 8-bit background transition in a specified sRGB model, including isolated rounding ties. It reports open and closed failure boundaries, a worst-case color and every usable backing range in steps of 0.1%. The interactive tool and command line work offline.
