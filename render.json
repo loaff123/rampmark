@@ -1,0 +1,586 @@
+{
+  "chromium": "156.0.8078.79",
+  "height": 13,
+  "rows": [
+    {
+      "name": "sliver",
+      "tolerance": 2,
+      "repair": false,
+      "width": 375,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Heading",
+          "minimum": 1.9784765616481073,
+          "failures": 3
+        },
+        {
+          "name": "Caption",
+          "minimum": 6.535743876310843,
+          "failures": 23
+        }
+      ]
+    },
+    {
+      "name": "sliver",
+      "tolerance": 2,
+      "repair": false,
+      "width": 1280,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Heading",
+          "minimum": 1.7638597161033345,
+          "failures": 9
+        },
+        {
+          "name": "Caption",
+          "minimum": 6.535743876310843,
+          "failures": 75
+        }
+      ]
+    },
+    {
+      "name": "sliver",
+      "tolerance": 2,
+      "repair": true,
+      "width": 375,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Heading",
+          "minimum": 5.246101432902384,
+          "failures": 0
+        },
+        {
+          "name": "Caption",
+          "minimum": 11.426134901045954,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "sliver",
+      "tolerance": 2,
+      "repair": true,
+      "width": 1280,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Heading",
+          "minimum": 4.844312164145226,
+          "failures": 0
+        },
+        {
+          "name": "Caption",
+          "minimum": 11.426134901045954,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "spectrum",
+      "tolerance": 1,
+      "repair": false,
+      "width": 375,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Title",
+          "minimum": 5.719774796014672,
+          "failures": 0
+        },
+        {
+          "name": "Meta",
+          "minimum": 3.6482265055540677,
+          "failures": 27
+        }
+      ]
+    },
+    {
+      "name": "spectrum",
+      "tolerance": 1,
+      "repair": false,
+      "width": 1280,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Title",
+          "minimum": 5.719774796014672,
+          "failures": 0
+        },
+        {
+          "name": "Meta",
+          "minimum": 3.6482265055540677,
+          "failures": 92
+        }
+      ]
+    },
+    {
+      "name": "spectrum",
+      "tolerance": 1,
+      "repair": true,
+      "width": 375,
+      "maxError": 2,
+      "outside": 9,
+      "metrics": [
+        {
+          "name": "Title",
+          "minimum": 6.617495835697706,
+          "failures": 0
+        },
+        {
+          "name": "Meta",
+          "minimum": 4.54113459855351,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "spectrum",
+      "tolerance": 1,
+      "repair": true,
+      "width": 1280,
+      "maxError": 2,
+      "outside": 21,
+      "metrics": [
+        {
+          "name": "Title",
+          "minimum": 6.617495835697706,
+          "failures": 0
+        },
+        {
+          "name": "Meta",
+          "minimum": 4.54113459855351,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "spectrum",
+      "tolerance": 2,
+      "repair": false,
+      "width": 375,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Title",
+          "minimum": 5.719774796014672,
+          "failures": 0
+        },
+        {
+          "name": "Meta",
+          "minimum": 3.6482265055540677,
+          "failures": 27
+        }
+      ]
+    },
+    {
+      "name": "spectrum",
+      "tolerance": 2,
+      "repair": false,
+      "width": 1280,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Title",
+          "minimum": 5.719774796014672,
+          "failures": 0
+        },
+        {
+          "name": "Meta",
+          "minimum": 3.6482265055540677,
+          "failures": 92
+        }
+      ]
+    },
+    {
+      "name": "spectrum",
+      "tolerance": 2,
+      "repair": true,
+      "width": 375,
+      "maxError": 2,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Title",
+          "minimum": 6.665027870425212,
+          "failures": 0
+        },
+        {
+          "name": "Meta",
+          "minimum": 4.5900113070709985,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "spectrum",
+      "tolerance": 2,
+      "repair": true,
+      "width": 1280,
+      "maxError": 2,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Title",
+          "minimum": 6.665027870425212,
+          "failures": 0
+        },
+        {
+          "name": "Meta",
+          "minimum": 4.5900113070709985,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "clash",
+      "tolerance": 1,
+      "repair": false,
+      "width": 375,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Light",
+          "minimum": 1.1503818160028902,
+          "failures": 208
+        },
+        {
+          "name": "Dark",
+          "minimum": 1.0264981355772986,
+          "failures": 179
+        }
+      ]
+    },
+    {
+      "name": "clash",
+      "tolerance": 1,
+      "repair": false,
+      "width": 1280,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Light",
+          "minimum": 1.1407283770504772,
+          "failures": 713
+        },
+        {
+          "name": "Dark",
+          "minimum": 1.0264981355772986,
+          "failures": 613
+        }
+      ]
+    },
+    {
+      "name": "clash",
+      "tolerance": 2,
+      "repair": false,
+      "width": 375,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Light",
+          "minimum": 1.1503818160028902,
+          "failures": 208
+        },
+        {
+          "name": "Dark",
+          "minimum": 1.0264981355772986,
+          "failures": 179
+        }
+      ]
+    },
+    {
+      "name": "clash",
+      "tolerance": 2,
+      "repair": false,
+      "width": 1280,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Light",
+          "minimum": 1.1407283770504772,
+          "failures": 713
+        },
+        {
+          "name": "Dark",
+          "minimum": 1.0264981355772986,
+          "failures": 613
+        }
+      ]
+    },
+    {
+      "name": "bragg",
+      "tolerance": 0,
+      "repair": false,
+      "width": 375,
+      "maxError": 1,
+      "outside": 284,
+      "metrics": [
+        {
+          "name": "Panel",
+          "minimum": 13.270092420116722,
+          "failures": 0
+        },
+        {
+          "name": "Legend",
+          "minimum": 8.367872243236695,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "bragg",
+      "tolerance": 0,
+      "repair": false,
+      "width": 1280,
+      "maxError": 1,
+      "outside": 972,
+      "metrics": [
+        {
+          "name": "Panel",
+          "minimum": 13.270092420116722,
+          "failures": 0
+        },
+        {
+          "name": "Legend",
+          "minimum": 8.367872243236695,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "bragg",
+      "tolerance": 2,
+      "repair": false,
+      "width": 375,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Panel",
+          "minimum": 13.270092420116722,
+          "failures": 0
+        },
+        {
+          "name": "Legend",
+          "minimum": 8.367872243236695,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "bragg",
+      "tolerance": 2,
+      "repair": false,
+      "width": 1280,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Panel",
+          "minimum": 13.270092420116722,
+          "failures": 0
+        },
+        {
+          "name": "Legend",
+          "minimum": 8.367872243236695,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "tie",
+      "tolerance": 0,
+      "repair": false,
+      "width": 375,
+      "maxError": 1,
+      "outside": 280,
+      "metrics": [
+        {
+          "name": "Heading",
+          "minimum": 4.496890341530637,
+          "failures": 140
+        }
+      ]
+    },
+    {
+      "name": "tie",
+      "tolerance": 0,
+      "repair": false,
+      "width": 1280,
+      "maxError": 1,
+      "outside": 960,
+      "metrics": [
+        {
+          "name": "Heading",
+          "minimum": 4.496890341530637,
+          "failures": 480
+        }
+      ]
+    },
+    {
+      "name": "tie",
+      "tolerance": 0,
+      "repair": true,
+      "width": 375,
+      "maxError": 1,
+      "outside": 234,
+      "metrics": [
+        {
+          "name": "Heading",
+          "minimum": 4.496890341530637,
+          "failures": 140
+        }
+      ]
+    },
+    {
+      "name": "tie",
+      "tolerance": 0,
+      "repair": true,
+      "width": 1280,
+      "maxError": 1,
+      "outside": 799,
+      "metrics": [
+        {
+          "name": "Heading",
+          "minimum": 4.496890341530637,
+          "failures": 480
+        }
+      ]
+    },
+    {
+      "name": "tie",
+      "tolerance": 2,
+      "repair": false,
+      "width": 375,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Heading",
+          "minimum": 4.496890341530637,
+          "failures": 140
+        }
+      ]
+    },
+    {
+      "name": "tie",
+      "tolerance": 2,
+      "repair": false,
+      "width": 1280,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Heading",
+          "minimum": 4.496890341530637,
+          "failures": 480
+        }
+      ]
+    },
+    {
+      "name": "tie",
+      "tolerance": 2,
+      "repair": true,
+      "width": 375,
+      "maxError": 2,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Heading",
+          "minimum": 4.582911377325633,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "tie",
+      "tolerance": 2,
+      "repair": true,
+      "width": 1280,
+      "maxError": 2,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Heading",
+          "minimum": 4.582911377325633,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "split",
+      "tolerance": 0,
+      "repair": false,
+      "width": 375,
+      "maxError": 1,
+      "outside": 212,
+      "metrics": [
+        {
+          "name": "Badge",
+          "minimum": 4.611469118319368,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "split",
+      "tolerance": 0,
+      "repair": false,
+      "width": 1280,
+      "maxError": 1,
+      "outside": 718,
+      "metrics": [
+        {
+          "name": "Badge",
+          "minimum": 4.611469118319368,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "split",
+      "tolerance": 2,
+      "repair": false,
+      "width": 375,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Badge",
+          "minimum": 4.611469118319368,
+          "failures": 0
+        }
+      ]
+    },
+    {
+      "name": "split",
+      "tolerance": 2,
+      "repair": false,
+      "width": 1280,
+      "maxError": 1,
+      "outside": 0,
+      "metrics": [
+        {
+          "name": "Badge",
+          "minimum": 4.611469118319368,
+          "failures": 0
+        }
+      ]
+    }
+  ]
+}

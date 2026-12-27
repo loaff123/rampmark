@@ -1,0 +1,10 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "stops": 12,
+  "labels": 6,
+  "ms": 45.122667999999976,
+  "maxRSSKiB": 60768,
+  "positionChecks": 200200
+}
