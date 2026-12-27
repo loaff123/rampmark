@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Rampmark · Gradient contrast</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div class="logo">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="0" width="36" height="36" rx="10" fill="#3923ae" />
+            <path d="M7 26V19H12V26ZM15 26V14H20V26ZM23 26V8H28V26Z" fill="#e6ff97" /></svg
+          >Rampmark
+        </div>
+        <div class="row">
+          <a href="#edit" data-zh="编辑渐变">Edit gradient</a><button id="lang">简体中文</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro row">
+        <div>
+          <h1 data-zh="渐变文字对比度检查">Gradient contrast audit</h1>
+          <p data-zh="找出难以辨认的区段，计算让所有文字达标的最淡遮罩。">
+            Locate contrast failures and find the lightest overlay that works for every label.
+          </p>
+        </div>
+        <label
+          ><span data-zh="案例">Example</span>
+          <select id="example">
+            <option value="sliver" data-zh="窄亮带 · 采样漏报">Sliver · missed by sampling</option>
+            <option value="spectrum" data-zh="光谱 · 深色文字">Spectrum · dark type</option>
+            <option value="clash" data-zh="冲突 · 黑白文字">Clash · mixed inks</option>
+            <option value="bragg" data-zh="Bragg Window · 真实配色">Bragg Window · live palette</option>
+            <option value="tie" data-zh="舍入 · 单点失效">Tie · isolated failure</option>
+            <option value="split" data-zh="分离的可行区间">Split opacity ranges</option>
+            <option disabled value="custom" data-zh="自定义">Custom</option>
+          </select></label
+        >
+      </div>
+      <div id="status" role="status"></div>
+      <div id="error" role="alert" hidden></div>
+      <div id="results" hidden>
+        <div class="grid">
+          <section class="card trace">
+            <div class="row">
+              <h2 data-zh="对比度曲线">Contrast profile</h2>
+              <label class="toggle"
+                ><input type="checkbox" id="apply" /><span data-zh="预览遮罩"
+                  >Preview overlay</span
+                ></label
+              >
+            </div>
+            <div id="tabs" class="flow"></div>
+            <div class="track">
+              <div id="ramp" role="img" aria-label="Gradient"></div>
+              <div id="plot">
+                <svg
+                  id="chart"
+                  viewBox="0 0 1000 180"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                ></svg>
+                <div id="reference"></div>
+              </div>
+              <div id="marker"></div>
+            </div>
+            <div class="row ticks">
+              <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+            </div>
+            <label for="position" class="row"
+              ><span data-zh="沿渐变轴检查">Inspect position</span
+              ><output id="where" for="position"></output
+            ></label>
+            <input type="range" min="0" max="1000" step="1" id="position" />
+            <div id="probe" role="status"></div>
+            <div class="row divided">
+              <div><span data-zh="最低对比度">Lowest ratio</span><b id="worst"></b></div>
+              <div><span data-zh="不达标区段">Failing spans</span><b id="count"></b></div>
+              <button id="jump" data-zh="定位最低点">Find minimum</button>
+            </div>
+            <p id="hint"></p>
+            <div id="spans" class="flow"></div>
+            <p id="sample"></p>
+          </section>
+          <section class="card fix">
+            <h2 data-zh="共享遮罩">Shared overlay</h2>
+            <div id="plan"></div>
+            <div id="overview"></div>
+            <div id="magnifier">
+              <div class="row">
+                <h3 data-zh="探针局部放大">Probe detail</h3>
+                <strong>50×</strong>
+              </div>
+              <div id="zoom"><i id="pin"></i></div>
+              <div class="row ticks"><span id="left"></span><span id="right"></span></div>
+            </div>
+            <h3 data-zh="可用不透明度">Allowed opacity</h3>
+            <div id="ranges"></div>
+            <p id="safety"></p>
+            <button id="buffer" data-zh="按 ±2 色阶重算">Recalculate at ±2 codes</button>
+          </section>
+        </div>
+        <section class="card">
+          <div class="row">
+            <h2 data-zh="导出方案">Export plan</h2>
+            <div class="flow">
+              <button id="csv">CSV ↓</button><button id="report">JSON ↓</button
+              ><button class="solid" id="css">CSS ↓</button>
+            </div>
+          </div>
+          <pre id="code"></pre>
+          <p
+            data-zh="CSS 只设置背景。请保留指定的文字颜色和覆盖范围，并在目标浏览器实测。CSV 记录不达标区段，JSON 可用命令行重算。"
+          >
+            CSS sets the background only. Keep the specified ink colors and spans, then check your target
+            browser. CSV lists failures. JSON supports offline replay.
+          </p>
+        </section>
+      </div>
+      <section class="card" id="edit">
+        <div class="row">
+          <h2 data-zh="编辑渐变">Edit gradient</h2>
+          <button id="reset" data-zh="重置">Reset</button>
+        </div>
+        <div id="controls"></div>
+        <div class="editgrid">
+          <div>
+            <label for="input" data-zh="设计参数 JSON">Design JSON</label>
+            <textarea rows="12" id="input" spellcheck="false" autocomplete="off"></textarea>
+            <button class="solid" id="solve" data-zh="检查设计">Audit design</button>
+          </div>
+          <div>
+            <h3 data-zh="输入格式">Input format</h3>
+            <p
+              data-zh="位置均用千分数，0 到 1000 代表渐变轴全长。2 至 16 个色标，首尾位置为 0 和 1000，中间严格递增。颜色使用 #RRGGBB。可选 angle 为整数角度，默认 90。"
+            >
+              Positions use thousandths of the gradient axis. Set 2–16 strictly increasing stops from 0
+              to 1000. Use #RRGGBB colors. Optional integer angle defaults to 90°.
+            </p>
+            <p
+              data-zh="设置 1 至 8 段文字，每段给出唯一名称、文字颜色、起止位置和目标比值。区间包含端点。按实际布局给出可能出现文字的全部位置。"
+            >
+              Set 1–8 labels with distinct names, ink, inclusive start and end positions, and target
+              ratio. Cover every possible text position across layouts.
+            </p>
+            <p
+              data-zh="目标 4.5 常用于普通文字，3 用于符合条件的大字，7 用于增强对比。tolerance 可取 0、1 或 2，每个背景通道可独立偏移相应色阶。"
+            >
+              Use 4.5 for normal text, 3 for qualifying large text or 7 for enhanced normal text
+              contrast. Set tolerance to 0, 1 or 2 for independent background channel deviations.
+            </p>
+            <p data-zh="计算在浏览器内完成。更换案例或刷新会清除修改。">
+              Calculations stay in this tab. Switching examples or refreshing discards edits.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <h2 data-zh="如何解读">Reading the audit</h2>
+        <p
+          data-zh="曲线沿着渐变轴绘制，纵轴为 1 至 21 的对数刻度。虚线标记目标，粉色标记不达标区段。方括号包含端点，圆括号不包含端点。点击区间跳到内部，单点单独标明。"
+        >
+          The plot follows the gradient axis on a log scale from 1 to 21. The dashed line marks the
+          target. Pink marks failures. Square brackets include the endpoint and parentheses exclude it.
+          Select an interval to inspect its interior.
+        </p>
+        <p
+          data-zh="按编码 sRGB 线性插值后叠加遮罩，最后一次性四舍五入到 8 位。计算覆盖所有颜色跳变点。结果取决于这个模型，不能代替网页无障碍审核。"
+        >
+          Colors interpolate in encoded sRGB. The overlay is applied before one final round to 8 bits,
+          with ties rounded up. Every code transition is checked. This model cannot establish page
+          accessibility.
+        </p>
+      </section>
+    </main>
+    <footer class="wrap row">
+      <span data-zh="离线计算 · WCAG 2.2 对比公式">Local computation · WCAG 2.2 contrast formula</span>
+      <div><a href="./NOTICE.md" data-zh="数据来源">Sources</a> · <a href="./LICENSE">MIT</a></div>
+    </footer>
+  </body>
+</html>
